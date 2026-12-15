@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410c8d6b8ba8703499ece84dbc319d34, type: 3}
+  m_Name: Clothes-Hat-Sunflower
+  m_EditorClassIdentifier: 
+  _uniqueAssetId: 4b275821c8fa42f3b4e4740167d36415
+  _displayName: Sunflower Hat
+  _groupReferences:
+  - m_AssetGUID: 79d28974154e5ec46b9a5f737f53aa30
+  _addedMeshReferences:
+  - m_AssetGUID: 571b5ddf4d72481f97b53a8cbb6f9f21
+  _addedTextureReferences:
+  - m_AssetGUID: ffd625c5d6a246748f61ce059b251f41
+  - m_AssetGUID: 97abd07788d34ab1ae0f8b8ee5e73128
+  _eyeTextures: {fileID: 0}
+  _roomPrefab: {fileID: 0}
+  _componentReferences: []
+  _preview:
+    _sprite: {fileID: 1920113948, guid: b09bb929ac5ec004888b0ab617410c9f, type: 3}
+    _cameraPositionReference:
+      m_AssetGUID: fac2921d43bc2c24380b3a43557dc741
+  _order:
+    _groupReference:
+      m_AssetGUID: 968c5f0717d8f674db03cab195bcd9c6
+    _index: 800

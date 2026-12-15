@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b503c82202b52da46953cf1868a9b4a5, type: 3}
+  m_Name: Clothes-Hat-Sunflower-Ribbon (MixTexture)
+  m_EditorClassIdentifier: 
+  _reColorIdReference:
+    m_AssetGUID: 804aa4dc66204f0fae98b5b661be0bb3
+  _targetMaterialDescriptionReference:
+    m_AssetGUID: 0f997316a2bf1d0459c896f348ee0744
+  _grayscaleReference:
+    m_AssetGUID: 731e6a78bed94fb58bbef57079dd7a40
+  _maskReference:
+    m_AssetGUID: 
+  _tagReferences: []
+  _order:
+    _groupReference:
+      m_AssetGUID: ebac865bd8dbe844994843dfb5c2f076
+    _index: 1602

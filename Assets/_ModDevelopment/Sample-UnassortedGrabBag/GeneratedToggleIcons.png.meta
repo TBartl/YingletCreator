@@ -272,6 +272,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Clothes-Hat-Sunflower
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 737d319b0e918fdd4a2fe9ba39eba500
+      internalID: 1920113948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -287,6 +309,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Clothes-Hat-Lopin: 1905013603082048140
+      Clothes-Hat-Sunflower: 1920113948
       Clothes-Tail-RaptorFeather: -431514683
       Clothes-Uppergarment-TShirt (Long): 3523319
       Face-Eye-Dots: 4651123433423607206
