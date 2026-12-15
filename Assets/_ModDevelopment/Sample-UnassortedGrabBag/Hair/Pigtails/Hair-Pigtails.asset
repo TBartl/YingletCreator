@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410c8d6b8ba8703499ece84dbc319d34, type: 3}
+  m_Name: Hair-Pigtails
+  m_EditorClassIdentifier: 
+  _uniqueAssetId: 4cc1708b9a494f8190bbd34f1a137f61
+  _displayName: Pigtails
+  _groupReferences:
+  - m_AssetGUID: afa6ef27aa0920645adf8aaad0e20b0c
+  _addedMeshReferences:
+  - m_AssetGUID: 2997ad49d1cf4ddaa13567184552df69
+  - m_AssetGUID: 440295cdadbb4fb0acd5634cb57cd489
+  _addedTextureReferences:
+  - m_AssetGUID: 37e8c4cebf6a11b44bba549b577f2f3c
+  - m_AssetGUID: c15cc3781a975354a9f7edbdfcbbfc88
+  _eyeTextures: {fileID: 0}
+  _roomPrefab: {fileID: 0}
+  _componentReferences: []
+  _preview:
+    _sprite: {fileID: 54770410, guid: b09bb929ac5ec004888b0ab617410c9f, type: 3}
+    _cameraPositionReference:
+      m_AssetGUID: 18a8001dd172b7b46aa643b33f18e36b
+  _order:
+    _groupReference:
+      m_AssetGUID: 05a058e822839214783e4ebfc4519043
+    _index: 800

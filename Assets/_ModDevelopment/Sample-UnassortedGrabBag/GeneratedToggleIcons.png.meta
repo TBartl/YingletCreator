@@ -188,7 +188,7 @@ TextureImporter:
       name: Clothes-Tail-RaptorFeather
       rect:
         serializedVersion: 2
-        x: 128
+        x: 256
         y: 128
         width: 128
         height: 128
@@ -210,7 +210,7 @@ TextureImporter:
       name: Clothes-Uppergarment-TShirt (Long)
       rect:
         serializedVersion: 2
-        x: 0
+        x: 128
         y: 128
         width: 128
         height: 128
@@ -232,7 +232,7 @@ TextureImporter:
       name: Face-ShellTooth-Mutated
       rect:
         serializedVersion: 2
-        x: 256
+        x: 384
         y: 128
         width: 128
         height: 128
@@ -246,6 +246,28 @@ TextureImporter:
       bones: []
       spriteID: 3b991e5557e92967171e4bd883ff266b
       internalID: -1210230985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hair-Pigtails
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a336bbb026e22228aff4ef0d11ddf80
+      internalID: 54770410
       vertices: []
       indices: 
       edges: []
@@ -271,6 +293,7 @@ TextureImporter:
       Face-Eye-UI: 1906776177994786306
       Face-ShellTooth-Mutated: -1210230985
       Hair-Guile-Front: 6093341668059086432
+      Hair-Pigtails: 54770410
       TailPoof-Gradient: 7057276268657402776
       TailPoof-HorizontalStripes: -1591767642487294637
       TailPoof-VerticalStreaks: -3900638363029103729
