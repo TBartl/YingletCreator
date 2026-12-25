@@ -17,5 +17,6 @@ MonoBehaviour:
     m_AssetGUID: 0000dbc734a9450498cd8155fc145a66
   _tagReferences:
   - m_AssetGUID: e6ea2a07f3ab4262a3d2ec2560c54a62
+  - m_AssetGUID: e8449e1a2fc5457ca687777e9b93ff1a
   _boneToAttachToReference:
     m_AssetGUID: 

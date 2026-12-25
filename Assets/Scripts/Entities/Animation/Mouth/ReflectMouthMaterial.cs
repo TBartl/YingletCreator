@@ -40,6 +40,8 @@ public class ReflectMouthMaterial : ReactiveBehaviour
 	private void Reflect()
 	{
 		var mat = _headGatherer.HeadMaterial;
+		if (mat == null) return;
+
 		var expression = _expressions.Expression;
 		var openAmount = _expressions.OpenAmount;
 

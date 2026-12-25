@@ -23,13 +23,16 @@ public class ReflectPupilOffsetsOnMaterial : MonoBehaviour
 
     void Update()
     {
+        var eyeMaterials = _eyeGatherer.EyeMaterials;
+        if (eyeMaterials.Length == 0) return;
+
         PupilOffsets offsets = new PupilOffsets(0, 0, 0);
         foreach (var offsetProvider in _offsetMutators)
         {
             offsets = offsetProvider.Mutate(offsets);
         }
-        SetMaterial(_eyeGatherer.EyeMaterials[0], offsets.GetLeftEyeOffsets());
-        SetMaterial(_eyeGatherer.EyeMaterials[1], offsets.GetRightEyeOffsets());
+        SetMaterial(eyeMaterials[0], offsets.GetLeftEyeOffsets());
+        SetMaterial(eyeMaterials[1], offsets.GetRightEyeOffsets());
 
         void SetMaterial(Material eyeMaterial, Vector2 offset)
         {

@@ -203,7 +203,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae0c8f06c18bda042bbfc3c2764318c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rigRoot: {fileID: 4256077204897904255}
+  _leftEyeTagReference:
+    m_AssetGUID: 6ed0da9338f145b1ab1e59942f4e1ca2
+  _rightEyeTagReference:
+    m_AssetGUID: 7c2c33db27c74acbb9d41b3a271fa58f
 --- !u!114 &4554476015469128726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2673,7 +2676,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4909c98afe32c74ab2c41d4ea7c842b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rigRoot: {fileID: 4256077204897904255}
+  _headTagReference:
+    m_AssetGUID: 983a063f05dea301b194bcaf01a07b1e
 --- !u!114 &1167718800885884508
 MonoBehaviour:
   m_ObjectHideFlags: 0

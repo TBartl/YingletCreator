@@ -1,45 +1,40 @@
+using Character.Compositor;
+using Reactivity;
+using System;
 using UnityEngine;
 
 public interface IEyeGatherer
 {
+	/// <summary>
+	/// The left and right eye materials, or empty if the eyes are currently masked away
+	/// </summary>
 	Material[] EyeMaterials { get; }
 }
 
-public class EyeGatherer : MonoBehaviour, IEyeGatherer
+public class EyeGatherer : ReactiveBehaviour, IEyeGatherer
 {
-	[SerializeField] Transform _rigRoot;
-	Material[] _cachedEyes;
+	[SerializeField] AssetReferenceT<CharacterElementTag> _leftEyeTagReference;
+	[SerializeField] AssetReferenceT<CharacterElementTag> _rightEyeTagReference;
 
-	const string EYE_NAME_LEFT = "Eye-Left";
-	const string EYE_NAME_RIGHT = "Eye-Right";
+	private IMeshGatherer _meshGatherer;
+	private IMaterialGeneration _materialGeneration;
+	private Computed<Material[]> _eyeMaterials;
 
-	public Material[] EyeMaterials
+	public Material[] EyeMaterials => _eyeMaterials.Val;
+
+	void Awake()
 	{
-		get
-		{
-			if (_cachedEyes != null) return _cachedEyes;
-
-			var leftEye = GetEyeMaterial(EYE_NAME_LEFT);
-			var rightEye = GetEyeMaterial(EYE_NAME_RIGHT);
-
-			if (leftEye != null && rightEye != null)
-			{
-				_cachedEyes = new[] { leftEye, rightEye };
-			}
-			return _cachedEyes;
-		}
+		_meshGatherer = this.GetCompositedYingletComponent<IMeshGatherer>();
+		_materialGeneration = this.GetCompositedYingletComponent<IMaterialGeneration>();
+		_eyeMaterials = CreateComputed(ComputeEyeMaterials);
 	}
 
-	Material GetEyeMaterial(string name)
+	private Material[] ComputeEyeMaterials()
 	{
-		var eyeTransform = TransformUtils.FindChildRecursive(_rigRoot, name);
-		if (eyeTransform == null)
-		{
-			Debug.LogError($"Failed to find eye {name}");
-			return null;
-		}
-		return eyeTransform.GetComponent<SkinnedMeshRenderer>().sharedMaterial;
+		var leftEye = _materialGeneration.GetMaterialForTag(_meshGatherer, _leftEyeTagReference.LoadSync());
+		var rightEye = _materialGeneration.GetMaterialForTag(_meshGatherer, _rightEyeTagReference.LoadSync());
+		return leftEye != null && rightEye != null
+			? new[] { leftEye, rightEye }
+			: Array.Empty<Material>();
 	}
-
-
 }
