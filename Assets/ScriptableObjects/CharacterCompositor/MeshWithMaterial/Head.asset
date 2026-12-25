@@ -15,6 +15,7 @@ MonoBehaviour:
   _skinnedMeshRendererPrefab: {fileID: -259972160606440404, guid: 35d13f895066c40418a4e9183ee89880, type: 3}
   _materialWithDescriptionReference:
     m_AssetGUID: 48d8d82a82557e04db940f0877878de1
-  _tagReferences: []
+  _tagReferences:
+  - m_AssetGUID: 4d0df30e199b4abdb98a1057f8043741
   _boneToAttachToReference:
     m_AssetGUID: 
