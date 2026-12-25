@@ -11,11 +11,21 @@ public class AssetReferenceT<T> : AssetReference where T : UnityEngine.Object
 {
 	bool _cached = false; // Can't rely on nullability because the value might be null
 	T _cachedVal;
+#if UNITY_EDITOR
+	string _cachedGuid;
+#endif
 
 	public T LoadSync()
 	{
 #if UNITY_EDITOR
-		_cached = false; // Always reload in editor since it can actually change
+		// In-editor, the guid can actually change
+		// We still want to cache it, but take care to invalidate that when it's updated
+		bool guidChanged = _cachedGuid != m_AssetGUID;
+		bool cachedAssetMissing = _cachedVal == null;
+		if (guidChanged || cachedAssetMissing)
+		{
+			_cached = false;
+		}
 #endif
 
 		if (!_cached)
@@ -30,6 +40,9 @@ public class AssetReferenceT<T> : AssetReference where T : UnityEngine.Object
 
 			_cachedVal = CompositeResourceLoader.Instance.Load<T>(m_AssetGUID);
 			_cached = true;
+#if UNITY_EDITOR
+			_cachedGuid = m_AssetGUID;
+#endif
 		}
 
 		return _cachedVal;
