@@ -1,6 +1,6 @@
 using Reactivity;
 
-public class DisableWithPoseVertical : ReactiveBehaviour
+public class DisableWithPoseAdvancedPlacement : ReactiveBehaviour
 {
 	private IPoseData _poseData;
 
@@ -21,6 +21,6 @@ public class DisableWithPoseVertical : ReactiveBehaviour
 		if (data == null) return false;
 
 		if (!_poseData.Data.TryGetValue(data.Reference, out var _data)) return false;
-		return _data.VerticalPositioning;
+		return _data.AdvancedPlacement;
 	}
 }

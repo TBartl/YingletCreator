@@ -12,10 +12,9 @@ namespace Character.Compositor
 	}
 	public class MeshGeneration : ReactiveBehaviour, IMeshGeneration
 	{
-		[SerializeField] Transform _rigRoot;
 		private IMeshGatherer _meshDefinition;
 		private EnumerableDictReflector<MeshWithMaterial, MeshObjectWithMaterialDescription> _enumerableReflector;
-		private Dictionary<string, Transform> _boneMap;
+		private IBoneProvider _boneProvider;
 
 		const float ExtentsFactor = 1;
 
@@ -25,7 +24,7 @@ namespace Character.Compositor
 		{
 			_meshDefinition = this.GetComponent<IMeshGatherer>();
 			_enumerableReflector = new EnumerableDictReflector<MeshWithMaterial, MeshObjectWithMaterialDescription>(Added, Removed);
-			_boneMap = GetBoneMap(_rigRoot);
+			_boneProvider = this.GetCompositedYingletComponent<IBoneProvider>();
 			AddReflector(Composite);
 		}
 		private MeshObjectWithMaterialDescription Added(MeshWithMaterial mesh)
@@ -44,10 +43,10 @@ namespace Character.Compositor
 			// Despite the name, this doesn't actually have to be a skinned mesh renderer. Particularly, props aren't weighted
 			if (skinnedMeshRenderer != null)
 			{
-				skinnedMeshRenderer.rootBone = _boneMap["root"];
+				skinnedMeshRenderer.rootBone = _boneProvider.GetBone("root");
 				skinnedMeshRenderer.bones = skinnedMeshRenderer.bones.Select(b =>
 				{
-					return _boneMap[b.name];
+					return _boneProvider.GetBone(b.name);
 				}
 				).ToArray();
 
@@ -58,7 +57,8 @@ namespace Character.Compositor
 			}
 			if (mesh.BoneToAttachTo != null)
 			{
-				if (_boneMap.TryGetValue(mesh.BoneToAttachTo.BoneName, out var boneTransform))
+				var boneTransform = _boneProvider.GetBone(mesh.BoneToAttachTo.BoneName);
+				if (boneTransform != null)
 				{
 					newGO.transform.SetParent(boneTransform, false);
 					newGO.transform.localPosition = Vector3.zero;
@@ -82,24 +82,6 @@ namespace Character.Compositor
 		{
 			var meshes = _meshDefinition.AllRelevantMeshes.ToArray();
 			_enumerableReflector.Enumerate(meshes);
-		}
-
-
-		public static Dictionary<string, Transform> GetBoneMap(Transform root)
-		{
-			var transformMap = new Dictionary<string, Transform>();
-			transformMap[root.name] = root;
-			AddChildrenToMap(root);
-			return transformMap;
-
-			void AddChildrenToMap(Transform parent)
-			{
-				foreach (Transform child in parent)
-				{
-					transformMap[child.name] = child;
-					AddChildrenToMap(child);
-				}
-			}
 		}
 	}
 

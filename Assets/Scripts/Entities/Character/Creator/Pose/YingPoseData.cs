@@ -14,7 +14,7 @@ public interface IYingPoseData
 
 	bool Mirror { get; set; }
 	bool Shadow { get; set; }
-	bool VerticalPositioning { get; set; }
+	bool AdvancedPlacement { get; set; }
 	PoseId Pose { get; set; }
 	PupilOffsets PupilData { get; set; }
 }
@@ -45,7 +45,7 @@ internal sealed class YingPoseData : IYingPoseData
 	Observable<int> _mouthExpressionNum = new();
 	Observable<bool> _mirror = new();
 	Observable<bool> _shadow = new(true);
-	Observable<bool> _verticalPositioning = new();
+	Observable<bool> _advancedPlacement = new();
 	Observable<PoseId> _pose = new();
 	Observable<PupilOffsets> _pupilData;
 
@@ -54,7 +54,7 @@ internal sealed class YingPoseData : IYingPoseData
 	public int MouthExpressionNum { get => _mouthExpressionNum.Val; set => _mouthExpressionNum.Val = value; }
 	public bool Mirror { get => _mirror.Val; set => _mirror.Val = value; }
 	public bool Shadow { get => _shadow.Val; set => _shadow.Val = value; }
-	public bool VerticalPositioning { get => _verticalPositioning.Val; set => _verticalPositioning.Val = value; }
+	public bool AdvancedPlacement { get => _advancedPlacement.Val; set => _advancedPlacement.Val = value; }
 	public PoseId Pose { get => _pose.Val; set => _pose.Val = value; }
 	public PupilOffsets PupilData { get => _pupilData.Val; set => _pupilData.Val = value; }
 }

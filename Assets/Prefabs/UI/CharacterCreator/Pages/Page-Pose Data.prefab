@@ -1571,7 +1571,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2028666646019431127, guid: 32e94f5a2e3b4a34a9cda922a97409d0, type: 3}
       propertyPath: m_text
-      value: Vertical Positioning
+      value: Advanced Placement
       objectReference: {fileID: 0}
     - target: {fileID: 3096010171094217710, guid: 32e94f5a2e3b4a34a9cda922a97409d0, type: 3}
       propertyPath: m_Name

@@ -2193,7 +2193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abec8659019432a4ea42875aa249e2e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _rigRoot: {fileID: 3072953566193685945}
 --- !u!1 &5902246520854567290
 GameObject:
   m_ObjectHideFlags: 0
@@ -2986,6 +2985,7 @@ GameObject:
   - component: {fileID: 1171032844985239950}
   - component: {fileID: 7565683739965832196}
   - component: {fileID: 7798926055407119770}
+  - component: {fileID: 6148203957713420986}
   m_Layer: 0
   m_Name: CompositedYinglet
   m_TagString: Untagged
@@ -3050,6 +3050,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18e6de94e48831442ac1f9420ad1dc32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6148203957713420986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7768275107933138602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9a28dae76c54157b7cbaf78db796ea7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rigRoot: {fileID: 3072953566193685945}
 --- !u!1 &7955868827986065471
 GameObject:
   m_ObjectHideFlags: 0

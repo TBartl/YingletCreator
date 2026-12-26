@@ -1,27 +1,26 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// Rotates the target around this gizmo's position and up axis
+/// </summary>
 internal sealed class PoseGizmoDragLogic_Rotate : MonoBehaviour, IPoseGizmoDragLogic
 {
-	public bool DragOnXZPlane => true;
+	private Quaternion _restingRotation;
 
-	public void UpdateTransform(Transform target, Vector3 initialMousePos, Vector3 currentMousePos, Vector3 initialTargetPos, float initialTargetRot)
+	private void Awake()
 	{
-		Vector2 initial = new Vector2(initialMousePos.x, initialMousePos.z);
-		Vector2 current = new Vector2(currentMousePos.x, currentMousePos.z);
-		Vector2 pivot = new Vector2(initialTargetPos.x, initialTargetPos.z);
+		_restingRotation = this.transform.localRotation;
+	}
 
+	public Plane GetDragPlane() => new Plane(this.transform.up, this.transform.position);
 
-		Vector2 initialDir = initial - pivot;
-		Vector2 currentDir = current - pivot;
+	public void UpdateTransform(Transform target, Vector3 initialMousePos, Vector3 currentMousePos, Vector3 initialTargetPos, Quaternion initialTargetRot, Vector3 initialGizmoPos)
+	{
+		Vector3 axis = this.transform.up;
+		float angle = Vector3.SignedAngle(initialMousePos - initialGizmoPos, currentMousePos - initialGizmoPos, axis);
+		Quaternion rotation = Quaternion.AngleAxis(angle, axis);
 
-		// Normalize the direction vectors
-		initialDir.Normalize();
-		currentDir.Normalize();
-
-		// Compute the angle in degrees between the two vectors
-		float angle = Vector2.SignedAngle(initialDir, currentDir);
-
-		target.transform.localRotation = Quaternion.Euler(0, initialTargetRot - angle, 0);
-		this.transform.localRotation = Quaternion.Euler(0, -angle, 0);
+		target.SetPositionAndRotation(initialGizmoPos + rotation * (initialTargetPos - initialGizmoPos), rotation * initialTargetRot);
+		this.transform.localRotation = _restingRotation * Quaternion.AngleAxis(angle, Vector3.up);
 	}
 }

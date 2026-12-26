@@ -15,6 +15,7 @@ public class PoseGizmoDragging : MonoBehaviour, IPoseGizmo
 	private IColliderHoverable _colliderHoverable;
 	private IPoseGizmoDragLogic _dragLogic;
 	private IDragSfx _dragSfx;
+	private Quaternion _restingRotation;
 	private Coroutine _activeDrag;
 	private IDisposable _hoverDisable;
 	Observable<bool> _dragging = new();
@@ -28,6 +29,7 @@ public class PoseGizmoDragging : MonoBehaviour, IPoseGizmo
 		_colliderHoverable = this.GetComponent<IColliderHoverable>();
 		_dragLogic = this.GetComponent<IPoseGizmoDragLogic>();
 		_dragSfx = this.GetComponent<IDragSfx>(); // should probably have another layer of separation via event instead but w/e
+		_restingRotation = this.transform.localRotation;
 	}
 	void Update()
 	{
@@ -37,7 +39,10 @@ public class PoseGizmoDragging : MonoBehaviour, IPoseGizmo
 
 		if (_hoverManager.CurrentlyHovered != _colliderHoverable) return;
 
-		_activeDrag = StartCoroutine(Drag());
+		var target = _poseData.CurrentlyEditing.GameObject.transform;
+		if (!TryGetMousePositionOnDragPlane(out Vector3 initialMousePos)) return;
+
+		_activeDrag = StartCoroutine(Drag(target, initialMousePos));
 	}
 
 	void OnDisable()
@@ -45,69 +50,57 @@ public class PoseGizmoDragging : MonoBehaviour, IPoseGizmo
 		ConcludeCoroutine();
 	}
 
-	IEnumerator Drag()
+	IEnumerator Drag(Transform target, Vector3 initialMousePos)
 	{
 		_hoverDisable = _hoverManager.DisableHovering();
 		_dragging.Val = true;
-		var target = _poseData.CurrentlyEditing.GameObject.transform;
 
 		Vector3 initialTargetPos = target.position;
-		float initialTargetRot = target.rotation.eulerAngles.y;
+		Quaternion initialTargetRot = target.rotation;
+		Vector3 initialGizmoPos = this.transform.position;
 
-		Vector3 initialMousePos = GetMousePositionOnAppropriateAxis(target);
 		Vector3 lastMousePos = initialMousePos;
 
 		while (Input.GetMouseButton(0))
 		{
 			// Calculate new mouse pos
-			Vector3 currentMousePos = GetMousePositionOnAppropriateAxis(target);
+			if (!TryGetMousePositionOnDragPlane(out Vector3 currentMousePos))
+			{
+				yield return null;
+				continue;
+			}
 			// Play SFX if it has changed
 			float distance = Vector3.Distance(currentMousePos, lastMousePos);
 			if (distance > .01f) _dragSfx.Change(distance);
 			// Cache the old position
 			lastMousePos = currentMousePos;
 
-			_dragLogic.UpdateTransform(target, initialMousePos, currentMousePos, initialTargetPos, initialTargetRot);
+			_dragLogic.UpdateTransform(target, initialMousePos, currentMousePos, initialTargetPos, initialTargetRot, initialGizmoPos);
 
 			yield return null;
 		}
 
-		this.transform.localRotation = Quaternion.identity;
 		ConcludeCoroutine();
 	}
 
 	void ConcludeCoroutine()
 	{
 		_activeDrag = null;
+		this.transform.localRotation = _restingRotation;
 		_dragging.Val = false;
 		_hoverDisable?.Dispose();
 		_hoverDisable = null;
 	}
 
-	Vector3 GetMousePositionOnAppropriateAxis(Transform target)
+	/// <summary>
+	/// Returns false if the mouse can't hit the plane because we're viewing it at a specific angle (not sure this will happen practiaclly)
+	/// </summary>
+	private bool TryGetMousePositionOnDragPlane(out Vector3 position)
 	{
-		if (_dragLogic.DragOnXZPlane)
-		{
-			var xzPlane = new Plane(Vector3.up, target.transform.position);
-			return GetMouseWorldPositionOnPlane(target, xzPlane);
-		}
-		else
-		{
-			var planeFacingCamera = new Plane(-Camera.main.transform.forward, target.transform.position);
-			return GetMouseWorldPositionOnPlane(target, planeFacingCamera);
-		}
-	}
-
-	// Helper method to get the world position on the XZ plane under the mouse
-	private Vector3 GetMouseWorldPositionOnPlane(Transform target, Plane plane)
-	{
+		Plane plane = _dragLogic.GetDragPlane();
 		Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-		float enter;
-		if (plane.Raycast(ray, out enter))
-		{
-			return ray.GetPoint(enter);
-		}
-		// Fallback: return zero if ray doesn't hit the plane (shouldn't happen in normal use)
-		return Vector3.zero;
+		bool hit = plane.Raycast(ray, out float enter);
+		position = hit ? ray.GetPoint(enter) : Vector3.zero;
+		return hit;
 	}
 }

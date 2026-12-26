@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Character.Creator.UI
 {
-	public class PoseVerticalPositioningToggle : ReactiveBehaviour
+	public class PoseAdvancedPlacementToggle : ReactiveBehaviour
 	{
 		private IPageYingPoseData _data;
 		private Toggle _toggle;
@@ -22,7 +22,7 @@ namespace Character.Creator.UI
 
 		private void Toggle_OnValueChanged(bool arg0)
 		{
-			_data.Data.VerticalPositioning = !_data.Data.VerticalPositioning;
+			_data.Data.AdvancedPlacement = !_data.Data.AdvancedPlacement;
 		}
 
 
@@ -35,7 +35,7 @@ namespace Character.Creator.UI
 		{
 			var data = _data.Data;
 			if (data == null) return;
-			_toggle.SetIsOnWithoutNotify(data.VerticalPositioning);
+			_toggle.SetIsOnWithoutNotify(data.AdvancedPlacement);
 		}
 
 

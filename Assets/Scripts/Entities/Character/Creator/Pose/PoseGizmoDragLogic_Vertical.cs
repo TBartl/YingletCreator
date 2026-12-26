@@ -2,9 +2,9 @@
 
 internal sealed class PoseGizmoDragLogic_Vertical : MonoBehaviour, IPoseGizmoDragLogic
 {
-	public bool DragOnXZPlane => false;
+	public Plane GetDragPlane() => new Plane(-Camera.main.transform.forward, this.transform.position);
 
-	public void UpdateTransform(Transform target, Vector3 initialMousePos, Vector3 currentMousePos, Vector3 initialTargetPos, float initialTargetRot)
+	public void UpdateTransform(Transform target, Vector3 initialMousePos, Vector3 currentMousePos, Vector3 initialTargetPos, Quaternion initialTargetRot, Vector3 initialGizmoPos)
 	{
 		float verticalOffset = currentMousePos.y - initialMousePos.y;
 
