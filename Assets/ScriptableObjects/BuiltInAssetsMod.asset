@@ -21,6 +21,8 @@ MonoBehaviour:
     Resources:
     - Guid: 5574bb7c8b4533a4db95c866560e659e
       Object: {fileID: 11400000}
+    - Guid: 3de05ce84024450cab0a5dde7bee82a3
+      Object: {fileID: 11400000, guid: 3de05ce84024450cab0a5dde7bee82a3, type: 2}
     - Guid: 7bfe8ede32f8e274fb5b3bbd405c31bf
       Object: {fileID: 11400000, guid: 7bfe8ede32f8e274fb5b3bbd405c31bf, type: 2}
     - Guid: 2e6d29396e5cc3843aa83f4fd5ec3dcd
